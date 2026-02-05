@@ -20,8 +20,8 @@ from setuptools import setup, find_packages  # noqa: H301
 #
 # prerequisite: setuptools
 # http://pypi.python.org/pypi/setuptools
-NAME = "iplaygames-api-client"
-VERSION = "1.0.0"
+NAME = "iplaygames-api"
+VERSION = "1.0.5"
 PYTHON_REQUIRES = ">= 3.9"
 REQUIRES = [
     "urllib3 >= 2.1.0, < 3.0.0",
@@ -34,9 +34,9 @@ setup(
     name=NAME,
     version=VERSION,
     description="Game Aggregator API Documentation",
-    author="OpenAPI Generator community",
-    author_email="team@openapitools.org",
-    url="",
+    author="IPlayGames",
+    author_email="support@iplaygames.ai",
+    url="https://github.com/iplaygamesai/api-client-python",
     keywords=["OpenAPI", "OpenAPI-Generator", "Game Aggregator API Documentation"],
     install_requires=REQUIRES,
     packages=find_packages(exclude=["test", "tests"]),

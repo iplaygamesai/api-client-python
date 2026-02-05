@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -36,7 +36,7 @@ class StartAGameSessionRequest(BaseModel):
     provider: Optional[StrictStr] = Field(default=None, description="optional Provider slug to use for this session. Requires can_override_provider enabled.")
     freespin_id: Optional[StrictStr] = Field(default=None, description="optional Free spin bonus ID.")
     freespin_count: Optional[StrictInt] = Field(default=None, description="optional Number of free spins.")
-    freespin_bet_amount: Optional[Numeric] = Field(default=None, description="optional Bet amount per free spin.")
+    freespin_bet_amount: Optional[Union[float, int]] = Field(default=None, description="optional Bet amount per free spin.")
     expire_days: Optional[StrictInt] = Field(default=None, description="optional Free spin expiration in days (1-30).")
     device: Optional[StrictStr] = Field(default=None, description="optional Device type (desktop, mobile).")
     __properties: ClassVar[List[str]] = ["game_id", "player_id", "currency", "ip_address", "country_code", "return_url", "locale", "provider", "freespin_id", "freespin_count", "freespin_bet_amount", "expire_days", "device"]
@@ -80,9 +80,7 @@ class StartAGameSessionRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of freespin_bet_amount
-        if self.freespin_bet_amount:
-            _dict['freespin_bet_amount'] = self.freespin_bet_amount.to_dict()
+        # freespin_bet_amount is a primitive float, no need for to_dict()
         # set to None if return_url (nullable) is None
         # and model_fields_set contains the field
         if self.return_url is None and "return_url" in self.model_fields_set:
@@ -145,7 +143,7 @@ class StartAGameSessionRequest(BaseModel):
             "provider": obj.get("provider"),
             "freespin_id": obj.get("freespin_id"),
             "freespin_count": obj.get("freespin_count"),
-            "freespin_bet_amount": Numeric.from_dict(obj["freespin_bet_amount"]) if obj.get("freespin_bet_amount") is not None else None,
+            "freespin_bet_amount": float(obj["freespin_bet_amount"]) if obj.get("freespin_bet_amount") is not None else None,
             "expire_days": obj.get("expire_days"),
             "device": obj.get("device")
         })

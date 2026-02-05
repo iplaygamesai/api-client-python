@@ -16,6 +16,7 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
@@ -73,9 +74,9 @@ class GenerateAWidgetTokenRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of expires_at
+        # expires_at is a datetime, serialize to ISO format string
         if self.expires_at:
-            _dict['expires_at'] = self.expires_at.to_dict()
+            _dict['expires_at'] = self.expires_at.isoformat()
         # set to None if player_id (nullable) is None
         # and model_fields_set contains the field
         if self.player_id is None and "player_id" in self.model_fields_set:
@@ -112,7 +113,7 @@ class GenerateAWidgetTokenRequest(BaseModel):
             "pool_types": obj.get("pool_types"),
             "player_id": obj.get("player_id"),
             "currency": obj.get("currency"),
-            "expires_at": datetime.from_dict(obj["expires_at"]) if obj.get("expires_at") is not None else None,
+            "expires_at": datetime.fromisoformat(obj["expires_at"]) if obj.get("expires_at") is not None else None,
             "configuration": obj.get("configuration")
         })
         return _obj

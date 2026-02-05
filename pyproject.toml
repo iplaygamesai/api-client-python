@@ -1,12 +1,12 @@
 [project]
-name = "iplaygames_api"
-version = "1.0.0"
+name = "iplaygames-api"
+version = "1.0.5"
 description = "Game Aggregator API Documentation"
 authors = [
-  {name = "OpenAPI Generator Community",email = "team@openapitools.org"},
+  {name = "IPlayGames",email = "support@iplaygames.ai"},
 ]
 readme = "README.md"
-keywords = ["OpenAPI", "OpenAPI-Generator", "Game Aggregator API Documentation"]
+keywords = ["OpenAPI", "OpenAPI-Generator", "Game Aggregator API Documentation", "casino", "games", "api"]
 requires-python = ">=3.9"
 
 dependencies = [
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/GIT_USER_ID/GIT_REPO_ID"
+Repository = "https://github.com/iplaygamesai/api-client-python"
 
 [tool.poetry]
 requires-poetry = ">=2.0"

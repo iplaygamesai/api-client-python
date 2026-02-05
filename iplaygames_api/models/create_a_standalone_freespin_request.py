@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -31,7 +31,7 @@ class CreateAStandaloneFreespinRequest(BaseModel):
     currency: StrictStr = Field(description="Three-letter currency code (ISO 4217).")
     freespin_id: StrictStr = Field(description="Your unique identifier for this freespin campaign.")
     freespin_count: StrictInt = Field(description="Number of free spins to award (1-1000).")
-    freespin_bet_amount: Optional[Numeric] = Field(default=None, description="optional Bet amount per free spin (0.01-1000).")
+    freespin_bet_amount: Optional[Union[float, int]] = Field(default=None, description="optional Bet amount per free spin (0.01-1000).")
     expire_days: Optional[StrictInt] = Field(default=None, description="optional Expiration in days, default 7, max 30.")
     provider: Optional[StrictStr] = Field(default=None, description="optional Specific provider slug to use.")
     __properties: ClassVar[List[str]] = ["game_id", "player_id", "currency", "freespin_id", "freespin_count", "freespin_bet_amount", "expire_days", "provider"]
@@ -75,9 +75,7 @@ class CreateAStandaloneFreespinRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of freespin_bet_amount
-        if self.freespin_bet_amount:
-            _dict['freespin_bet_amount'] = self.freespin_bet_amount.to_dict()
+        # freespin_bet_amount is a primitive float, no need for to_dict()
         # set to None if freespin_bet_amount (nullable) is None
         # and model_fields_set contains the field
         if self.freespin_bet_amount is None and "freespin_bet_amount" in self.model_fields_set:
@@ -110,7 +108,7 @@ class CreateAStandaloneFreespinRequest(BaseModel):
             "currency": obj.get("currency"),
             "freespin_id": obj.get("freespin_id"),
             "freespin_count": obj.get("freespin_count"),
-            "freespin_bet_amount": Numeric.from_dict(obj["freespin_bet_amount"]) if obj.get("freespin_bet_amount") is not None else None,
+            "freespin_bet_amount": float(obj["freespin_bet_amount"]) if obj.get("freespin_bet_amount") is not None else None,
             "expire_days": obj.get("expire_days"),
             "provider": obj.get("provider")
         })
